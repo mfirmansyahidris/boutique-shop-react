@@ -12,7 +12,6 @@ const en: Dictionary = {
     processing: 'Processing...',
     checkoutSuccess: 'Checkout successful! Thank you for your purchase.',
     checkoutError: 'Checkout failed. Please try again later.',
-    added: 'Added to cart: {name}',
     decrease: 'Decrease quantity',
     increase: 'Increase quantity',
     remove: 'Remove item',
@@ -20,6 +19,8 @@ const en: Dictionary = {
     removeMessage: 'Remove “{name}” from your cart?',
     checkoutTitle: 'Confirm checkout',
     checkoutMessage: '{count} item(s), total {total}. Proceed to checkout?',
+    added: 'Added {quantity} × {name} to your cart',
+    viewCart: 'View cart',
   },
   products: {
     loading: 'Loading...',
@@ -40,6 +41,9 @@ const en: Dictionary = {
   dialog: {
     confirm: 'Confirm',
     cancel: 'Cancel',
+  },
+  notification: {
+    dismiss: 'Dismiss notification',
   },
 };
 

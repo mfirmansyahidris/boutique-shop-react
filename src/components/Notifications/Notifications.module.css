@@ -1,0 +1,83 @@
+.region {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 40px));
+}
+
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-left: 4px solid;
+  border-radius: 6px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  animation: slide-in 0.2s ease-out;
+}
+
+.success {
+  border-color: var(--color-primary);
+}
+
+.error {
+  border-color: var(--color-accent);
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.success .icon {
+  background-color: var(--color-primary);
+}
+
+.error .icon {
+  background-color: var(--color-accent);
+}
+
+.message {
+  flex: 1;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.action {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dismiss {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  font-size: 18px;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

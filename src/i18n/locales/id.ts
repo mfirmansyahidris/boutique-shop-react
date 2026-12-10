@@ -12,7 +12,6 @@ const id: Dictionary = {
     processing: 'Memproses...',
     checkoutSuccess: 'Pembayaran berhasil! Terima kasih atas pembelian Anda.',
     checkoutError: 'Pembayaran gagal. Silakan coba lagi nanti.',
-    added: 'Ditambahkan ke keranjang: {name}',
     decrease: 'Kurangi jumlah',
     increase: 'Tambah jumlah',
     remove: 'Hapus barang',
@@ -20,6 +19,8 @@ const id: Dictionary = {
     removeMessage: 'Hapus “{name}” dari keranjang?',
     checkoutTitle: 'Konfirmasi pembayaran',
     checkoutMessage: '{count} barang, total {total}. Lanjutkan pembayaran?',
+    added: '{quantity} × {name} ditambahkan ke keranjang',
+    viewCart: 'Lihat keranjang',
   },
   products: {
     loading: 'Memuat...',
@@ -40,6 +41,9 @@ const id: Dictionary = {
   dialog: {
     confirm: 'Ya, lanjutkan',
     cancel: 'Batal',
+  },
+  notification: {
+    dismiss: 'Tutup notifikasi',
   },
 };
 

@@ -3,13 +3,13 @@ import { ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
 import { CartSidebar } from './components/CartSidebar/CartSidebar';
 import { Header } from './components/Header/Header';
 import { ProductGrid } from './components/ProductGrid/ProductGrid';
-import { Toast } from './components/Toast/Toast';
+import { Notifications } from './components/Notifications/Notifications';
 import { useProducts } from './hooks/useProducts';
-import { useToast } from './hooks/useToast';
 import { useTranslation, type TranslationKey } from './i18n';
 import { submitOrder } from './services/api';
 import { selectTotalItems, selectTotalPrice, useCartStore } from './store/cartStore';
 import { confirm } from './store/confirmStore';
+import { notify } from './store/notificationStore';
 import { formatPrice } from './utils/format';
 import type { Product } from './types';
 import styles from './App.module.css';
@@ -17,16 +17,24 @@ import styles from './App.module.css';
 export default function App() {
   const { t } = useTranslation();
   const { products, status, retry } = useProducts();
-  const { message, show } = useToast();
   const addItem = useCartStore((state) => state.addItem);
+  const openCart = useCartStore((state) => state.open);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   const handleAddToCart = useCallback(
     (product: Product) => {
       addItem(product);
-      show(t('cart.added', { name: t(`products.${product.nameKey}` as TranslationKey) }));
+      notify({
+        type: 'success',
+        message: (t) =>
+          t('cart.added', {
+            quantity: 1,
+            name: t(`products.${product.nameKey}` as TranslationKey),
+          }),
+        action: { label: (t) => t('cart.viewCart'), onClick: openCart },
+      });
     },
-    [addItem, show, t],
+    [addItem, openCart],
   );
 
   const handleCheckout = async () => {
@@ -48,9 +56,9 @@ export default function App() {
       await submitOrder(items);
       clear();
       close();
-      show(t('cart.checkoutSuccess'));
+      notify({ type: 'success', message: (t) => t('cart.checkoutSuccess') });
     } catch {
-      show(t('cart.checkoutError'));
+      notify({ type: 'error', message: (t) => t('cart.checkoutError') });
     } finally {
       setIsCheckingOut(false);
     }
@@ -70,7 +78,7 @@ export default function App() {
 
       <CartSidebar isCheckingOut={isCheckingOut} onCheckout={handleCheckout} />
 
-      <Toast message={message} />
+      <Notifications />
       <ConfirmDialog />
     </>
   );
