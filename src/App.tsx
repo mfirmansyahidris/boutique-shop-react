@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
 import { CartSidebar } from './components/CartSidebar/CartSidebar';
 import { Header } from './components/Header/Header';
 import { ProductGrid } from './components/ProductGrid/ProductGrid';
@@ -7,7 +8,9 @@ import { useProducts } from './hooks/useProducts';
 import { useToast } from './hooks/useToast';
 import { useTranslation, type TranslationKey } from './i18n';
 import { submitOrder } from './services/api';
-import { useCartStore } from './store/cartStore';
+import { selectTotalItems, selectTotalPrice, useCartStore } from './store/cartStore';
+import { confirm } from './store/confirmStore';
+import { formatPrice } from './utils/format';
 import type { Product } from './types';
 import styles from './App.module.css';
 
@@ -27,9 +30,21 @@ export default function App() {
   );
 
   const handleCheckout = async () => {
-    const { items, clear, close } = useCartStore.getState();
+    const cart = useCartStore.getState();
+    const confirmed = await confirm({
+      title: t('cart.checkoutTitle'),
+      message: t('cart.checkoutMessage', {
+        count: selectTotalItems(cart),
+        total: formatPrice(selectTotalPrice(cart)),
+      }),
+      confirmLabel: t('cart.checkout'),
+    });
+    if (!confirmed) return;
+
     setIsCheckingOut(true);
     try {
+      // Read again: the cart may have changed while the dialog was open.
+      const { items, clear, close } = useCartStore.getState();
       await submitOrder(items);
       clear();
       close();
@@ -56,6 +71,7 @@ export default function App() {
       <CartSidebar isCheckingOut={isCheckingOut} onCheckout={handleCheckout} />
 
       <Toast message={message} />
+      <ConfirmDialog />
     </>
   );
 }

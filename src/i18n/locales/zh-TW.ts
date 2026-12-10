@@ -13,6 +13,11 @@ const zhTW = {
     added: '已加入購物車：{name}',
     decrease: '減少數量',
     increase: '增加數量',
+    remove: '移除商品',
+    removeTitle: '移除商品？',
+    removeMessage: '確定要將「{name}」從購物車移除嗎？',
+    checkoutTitle: '確認結帳',
+    checkoutMessage: '共 {count} 件商品，總計 {total}。確定要結帳嗎？',
   },
   products: {
     loading: '載入中...',
@@ -30,6 +35,10 @@ const zhTW = {
     speaker: '桌面擴音器',
   },
   language: { label: '語言' },
+  dialog: {
+    confirm: '確定',
+    cancel: '取消',
+  },
 };
 
 export default zhTW;

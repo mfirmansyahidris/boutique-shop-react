@@ -7,6 +7,7 @@ interface CartState {
   isOpen: boolean;
   addItem: (product: Product) => void;
   changeQuantity: (productId: number, delta: number) => void;
+  removeItem: (productId: number) => void;
   clear: () => void;
   open: () => void;
   close: () => void;
@@ -35,6 +36,8 @@ export const useCartStore = create<CartState>()(
       addItem: (product) => set((state) => ({ items: addItem(state.items, product) })),
       changeQuantity: (productId, delta) =>
         set((state) => ({ items: changeQuantity(state.items, productId, delta) })),
+      removeItem: (productId) =>
+        set((state) => ({ items: state.items.filter((item) => item.product.id !== productId) })),
       clear: () => set({ items: [] }),
       open: () => set({ isOpen: true }),
       close: () => set({ isOpen: false }),

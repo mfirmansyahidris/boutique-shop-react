@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from '../../i18n';
 import { selectTotalPrice, useCartStore } from '../../store/cartStore';
+import { useConfirmStore } from '../../store/confirmStore';
 import { formatPrice } from '../../utils/format';
 import { CartItemRow } from '../CartItemRow/CartItemRow';
 import styles from './CartSidebar.module.css';
@@ -20,7 +21,8 @@ export function CartSidebar({ isCheckingOut, onCheckout }: CartSidebarProps) {
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      // Escape belongs to the confirm dialog while it is open.
+      if (event.key === 'Escape' && !useConfirmStore.getState().request) onClose();
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);

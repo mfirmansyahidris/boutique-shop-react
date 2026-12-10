@@ -15,6 +15,11 @@ const id: Dictionary = {
     added: 'Ditambahkan ke keranjang: {name}',
     decrease: 'Kurangi jumlah',
     increase: 'Tambah jumlah',
+    remove: 'Hapus barang',
+    removeTitle: 'Hapus barang?',
+    removeMessage: 'Hapus “{name}” dari keranjang?',
+    checkoutTitle: 'Konfirmasi pembayaran',
+    checkoutMessage: '{count} barang, total {total}. Lanjutkan pembayaran?',
   },
   products: {
     loading: 'Memuat...',
@@ -32,6 +37,10 @@ const id: Dictionary = {
     speaker: 'Speaker Meja',
   },
   language: { label: 'Bahasa' },
+  dialog: {
+    confirm: 'Ya, lanjutkan',
+    cancel: 'Batal',
+  },
 };
 
 export default id;

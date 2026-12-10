@@ -15,6 +15,11 @@ const en: Dictionary = {
     added: 'Added to cart: {name}',
     decrease: 'Decrease quantity',
     increase: 'Increase quantity',
+    remove: 'Remove item',
+    removeTitle: 'Remove item?',
+    removeMessage: 'Remove “{name}” from your cart?',
+    checkoutTitle: 'Confirm checkout',
+    checkoutMessage: '{count} item(s), total {total}. Proceed to checkout?',
   },
   products: {
     loading: 'Loading...',
@@ -32,6 +37,10 @@ const en: Dictionary = {
     speaker: 'Desktop Speaker',
   },
   language: { label: 'Language' },
+  dialog: {
+    confirm: 'Confirm',
+    cancel: 'Cancel',
+  },
 };
 
 export default en;
