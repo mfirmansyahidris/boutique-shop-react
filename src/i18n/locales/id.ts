@@ -48,6 +48,13 @@ const id: Dictionary = {
   notification: {
     dismiss: 'Tutup notifikasi',
   },
+  search: {
+    label: 'Cari produk',
+    placeholder: 'Cari nama produk...',
+    clear: 'Hapus pencarian',
+    noResults: 'Tidak ada produk yang cocok dengan “{query}”.',
+    resultCount: '{count} produk ditemukan',
+  },
 };
 
 export default id;

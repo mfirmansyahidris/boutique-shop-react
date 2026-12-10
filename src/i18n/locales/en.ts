@@ -48,6 +48,13 @@ const en: Dictionary = {
   notification: {
     dismiss: 'Dismiss notification',
   },
+  search: {
+    label: 'Search products',
+    placeholder: 'Search by product name...',
+    clear: 'Clear search',
+    noResults: 'No products match “{query}”.',
+    resultCount: '{count} product(s) found',
+  },
 };
 
 export default en;

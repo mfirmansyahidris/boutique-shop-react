@@ -8,9 +8,17 @@ interface ProductGridProps {
   status: 'loading' | 'success' | 'error';
   onRetry: () => void;
   onAddToCart: (product: Product, quantity: number) => void;
+  /** Active search query, used for the empty-result message. */
+  query?: string;
 }
 
-export function ProductGrid({ products, status, onRetry, onAddToCart }: ProductGridProps) {
+export function ProductGrid({
+  products,
+  status,
+  onRetry,
+  onAddToCart,
+  query = '',
+}: ProductGridProps) {
   const { t } = useTranslation();
 
   if (status === 'loading') {
@@ -26,6 +34,10 @@ export function ProductGrid({ products, status, onRetry, onAddToCart }: ProductG
         </button>
       </div>
     );
+  }
+
+  if (products.length === 0 && query) {
+    return <p className={styles.state}>{t('search.noResults', { query })}</p>;
   }
 
   return (

@@ -2,8 +2,10 @@ import { useCallback, useState } from 'react';
 import { ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';
 import { CartSidebar } from './components/CartSidebar/CartSidebar';
 import { Header } from './components/Header/Header';
+import { SearchBox } from './components/SearchBox/SearchBox';
 import { ProductGrid } from './components/ProductGrid/ProductGrid';
 import { Notifications } from './components/Notifications/Notifications';
+import { useProductSearch } from './hooks/useProductSearch';
 import { useProducts } from './hooks/useProducts';
 import { useTranslation, type TranslationKey } from './i18n';
 import { submitOrder } from './services/api';
@@ -17,6 +19,7 @@ import styles from './App.module.css';
 export default function App() {
   const { t } = useTranslation();
   const { products, status, retry } = useProducts();
+  const search = useProductSearch(products);
   const addItem = useCartStore((state) => state.addItem);
   const openCart = useCartStore((state) => state.open);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
@@ -68,8 +71,19 @@ export default function App() {
     <>
       <div className={styles.container}>
         <Header />
+        {status === 'success' && (
+          <>
+            <SearchBox value={search.query} onChange={search.setQuery} />
+            {search.debouncedQuery && (
+              <p className={styles.resultCount} aria-live="polite">
+                {t('search.resultCount', { count: search.results.length })}
+              </p>
+            )}
+          </>
+        )}
         <ProductGrid
-          products={products}
+          products={search.results}
+          query={search.debouncedQuery}
           status={status}
           onRetry={retry}
           onAddToCart={handleAddToCart}

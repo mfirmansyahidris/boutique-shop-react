@@ -46,6 +46,13 @@ const zhTW = {
   notification: {
     dismiss: '關閉通知',
   },
+  search: {
+    label: '搜尋商品',
+    placeholder: '搜尋商品名稱...',
+    clear: '清除搜尋',
+    noResults: '找不到符合「{query}」的商品。',
+    resultCount: '找到 {count} 件商品',
+  },
 };
 
 export default zhTW;
