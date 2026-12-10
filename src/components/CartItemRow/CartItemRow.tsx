@@ -36,6 +36,9 @@ export function CartItemRow({ item }: CartItemRowProps) {
       <div className={styles.details}>
         <div className={styles.title}>{name}</div>
         <div className={styles.price}>{formatPrice(product.price)}</div>
+        <div className={styles.subtotal}>
+          {t('cart.subtotal')}: {formatPrice(product.price * quantity)}
+        </div>
         <div className={styles.quantity}>
           <button
             type="button"

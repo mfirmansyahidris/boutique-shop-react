@@ -21,6 +21,8 @@ const en: Dictionary = {
     checkoutMessage: '{count} item(s), total {total}. Proceed to checkout?',
     added: 'Added {quantity} × {name} to your cart',
     viewCart: 'View cart',
+    totalQuantity: 'Total quantity',
+    subtotal: 'Subtotal',
   },
   products: {
     loading: 'Loading...',

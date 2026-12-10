@@ -19,6 +19,8 @@ const zhTW = {
     checkoutMessage: '共 {count} 件商品，總計 {total}。確定要結帳嗎？',
     added: '已將 {quantity} 件「{name}」加入購物車',
     viewCart: '查看購物車',
+    totalQuantity: '商品數量',
+    subtotal: '小計',
   },
   products: {
     loading: '載入中...',

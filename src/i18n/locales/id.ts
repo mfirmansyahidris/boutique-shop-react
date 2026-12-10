@@ -21,6 +21,8 @@ const id: Dictionary = {
     checkoutMessage: '{count} barang, total {total}. Lanjutkan pembayaran?',
     added: '{quantity} × {name} ditambahkan ke keranjang',
     viewCart: 'Lihat keranjang',
+    totalQuantity: 'Jumlah barang',
+    subtotal: 'Subtotal',
   },
   products: {
     loading: 'Memuat...',

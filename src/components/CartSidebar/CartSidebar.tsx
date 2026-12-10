@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useTranslation } from '../../i18n';
-import { selectTotalPrice, useCartStore } from '../../store/cartStore';
+import { selectTotalItems, selectTotalPrice, useCartStore } from '../../store/cartStore';
 import { useConfirmStore } from '../../store/confirmStore';
 import { formatPrice } from '../../utils/format';
 import { CartItemRow } from '../CartItemRow/CartItemRow';
@@ -15,6 +15,7 @@ export function CartSidebar({ isCheckingOut, onCheckout }: CartSidebarProps) {
   const { t } = useTranslation();
   const items = useCartStore((state) => state.items);
   const isOpen = useCartStore((state) => state.isOpen);
+  const totalItems = useCartStore(selectTotalItems);
   const totalPrice = useCartStore(selectTotalPrice);
   const onClose = useCartStore((state) => state.close);
 
@@ -42,7 +43,10 @@ export function CartSidebar({ isCheckingOut, onCheckout }: CartSidebarProps) {
         inert={!isOpen}
       >
         <div className={styles.header}>
-          <h2>{t('cart.title')}</h2>
+          <h2>
+            {t('cart.title')}
+            {totalItems > 0 && <span className={styles.headerCount}> ({totalItems})</span>}
+          </h2>
           <button
             type="button"
             className={styles.close}
@@ -64,9 +68,16 @@ export function CartSidebar({ isCheckingOut, onCheckout }: CartSidebarProps) {
         )}
 
         <div className={styles.footer}>
-          <div className={styles.total}>
-            {t('cart.total')}: {formatPrice(totalPrice)}
-          </div>
+          <dl className={styles.summary}>
+            <div className={styles.summaryRow}>
+              <dt>{t('cart.totalQuantity')}</dt>
+              <dd data-testid="cart-total-quantity">{totalItems}</dd>
+            </div>
+            <div className={`${styles.summaryRow} ${styles.total}`}>
+              <dt>{t('cart.total')}</dt>
+              <dd>{formatPrice(totalPrice)}</dd>
+            </div>
+          </dl>
           <button
             type="button"
             className={styles.checkout}

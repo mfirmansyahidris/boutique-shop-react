@@ -69,3 +69,9 @@
   opacity: 1;
   background-color: #fdecec;
 }
+
+.subtotal {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #777;
+}

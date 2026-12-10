@@ -67,10 +67,30 @@
   border-top: 2px solid var(--color-border);
 }
 
-.total {
-  font-size: 24px;
+.headerCount {
+  font-weight: normal;
+  color: var(--color-muted);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+}
+
+.summaryRow dd {
   font-weight: bold;
-  text-align: center;
+}
+
+.total {
+  font-size: 22px;
+  font-weight: bold;
   color: var(--color-text);
 }
 
