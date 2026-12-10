@@ -33,26 +33,10 @@
 }
 
 .quantity {
-  display: flex;
-  align-items: center;
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
-.quantityButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 25px;
-  height: 25px;
-  border: none;
-  background-color: #f0f0f0;
-  cursor: pointer;
-}
 
-.quantityValue {
-  margin: 0 10px;
-  font-weight: bold;
-}
 
 .remove {
   align-self: flex-start;

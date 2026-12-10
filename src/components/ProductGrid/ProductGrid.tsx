@@ -7,7 +7,7 @@ interface ProductGridProps {
   products: Product[];
   status: 'loading' | 'success' | 'error';
   onRetry: () => void;
-  onAddToCart: (product: Product) => void;
+  onAddToCart: (product: Product, quantity: number) => void;
 }
 
 export function ProductGrid({ products, status, onRetry, onAddToCart }: ProductGridProps) {

@@ -23,6 +23,7 @@ const id: Dictionary = {
     viewCart: 'Lihat keranjang',
     totalQuantity: 'Jumlah barang',
     subtotal: 'Subtotal',
+    quantity: 'Jumlah',
   },
   products: {
     loading: 'Memuat...',

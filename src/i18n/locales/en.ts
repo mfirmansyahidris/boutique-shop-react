@@ -23,6 +23,7 @@ const en: Dictionary = {
     viewCart: 'View cart',
     totalQuantity: 'Total quantity',
     subtotal: 'Subtotal',
+    quantity: 'Quantity',
   },
   products: {
     loading: 'Loading...',

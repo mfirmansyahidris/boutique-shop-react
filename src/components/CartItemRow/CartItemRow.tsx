@@ -3,6 +3,7 @@ import { useCartStore } from '../../store/cartStore';
 import { confirm } from '../../store/confirmStore';
 import type { CartItem } from '../../types';
 import { formatPrice } from '../../utils/format';
+import { QuantityInput } from '../QuantityInput/QuantityInput';
 import styles from './CartItemRow.module.css';
 
 interface CartItemRowProps {
@@ -11,7 +12,7 @@ interface CartItemRowProps {
 
 export function CartItemRow({ item }: CartItemRowProps) {
   const { t } = useTranslation();
-  const changeQuantity = useCartStore((state) => state.changeQuantity);
+  const setQuantity = useCartStore((state) => state.setQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const { product, quantity } = item;
   const name = t(`products.${product.nameKey}` as TranslationKey);
@@ -26,7 +27,9 @@ export function CartItemRow({ item }: CartItemRowProps) {
     if (confirmed) removeItem(product.id);
   };
 
-  const decrease = () => (quantity > 1 ? changeQuantity(product.id, -1) : confirmRemove());
+  // Going below 1 (stepper or typing 0) means removal, which needs confirmation.
+  const handleQuantityChange = (next: number) =>
+    next < 1 ? confirmRemove() : setQuantity(product.id, next);
 
   return (
     <li className={styles.item}>
@@ -40,23 +43,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
           {t('cart.subtotal')}: {formatPrice(product.price * quantity)}
         </div>
         <div className={styles.quantity}>
-          <button
-            type="button"
-            className={styles.quantityButton}
-            aria-label={t('cart.decrease')}
-            onClick={decrease}
-          >
-            −
-          </button>
-          <span className={styles.quantityValue}>{quantity}</span>
-          <button
-            type="button"
-            className={styles.quantityButton}
-            aria-label={t('cart.increase')}
-            onClick={() => changeQuantity(product.id, 1)}
-          >
-            +
-          </button>
+          <QuantityInput value={quantity} min={0} onChange={handleQuantityChange} />
         </div>
       </div>
       <button

@@ -37,9 +37,15 @@
   color: var(--color-accent);
 }
 
-.addButton {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: auto;
-  width: 100%;
+}
+
+.addButton {
+  flex: 1 1 110px;
   padding: 10px 15px;
   border: none;
   border-radius: 4px;

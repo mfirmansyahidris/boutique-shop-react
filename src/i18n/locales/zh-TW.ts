@@ -21,6 +21,7 @@ const zhTW = {
     viewCart: '查看購物車',
     totalQuantity: '商品數量',
     subtotal: '小計',
+    quantity: '數量',
   },
   products: {
     loading: '載入中...',

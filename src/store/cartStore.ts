@@ -2,11 +2,17 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { CartItem, Product } from '../types';
 
+export const MAX_QUANTITY = 99;
+
+const clampQuantity = (quantity: number) => Math.min(Math.max(quantity, 0), MAX_QUANTITY);
+
 interface CartState {
   items: CartItem[];
   isOpen: boolean;
-  addItem: (product: Product) => void;
+  addItem: (product: Product, quantity?: number) => void;
   changeQuantity: (productId: number, delta: number) => void;
+  /** Sets an exact quantity; 0 removes the item. */
+  setQuantity: (productId: number, quantity: number) => void;
   removeItem: (productId: number) => void;
   clear: () => void;
   open: () => void;
@@ -14,17 +20,19 @@ interface CartState {
   toggle: () => void;
 }
 
-const addItem = (items: CartItem[], product: Product): CartItem[] =>
+const addItem = (items: CartItem[], product: Product, quantity: number): CartItem[] =>
   items.some((item) => item.product.id === product.id)
     ? items.map((item) =>
-        item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+        item.product.id === product.id
+          ? { ...item, quantity: clampQuantity(item.quantity + quantity) }
+          : item,
       )
-    : [...items, { product, quantity: 1 }];
+    : [...items, { product, quantity: clampQuantity(quantity) }];
 
-const changeQuantity = (items: CartItem[], productId: number, delta: number): CartItem[] =>
+const setQuantity = (items: CartItem[], productId: number, quantity: number): CartItem[] =>
   items
     .map((item) =>
-      item.product.id === productId ? { ...item, quantity: item.quantity + delta } : item,
+      item.product.id === productId ? { ...item, quantity: clampQuantity(quantity) } : item,
     )
     .filter((item) => item.quantity > 0);
 
@@ -33,9 +41,16 @@ export const useCartStore = create<CartState>()(
     (set) => ({
       items: [],
       isOpen: false,
-      addItem: (product) => set((state) => ({ items: addItem(state.items, product) })),
+      addItem: (product, quantity = 1) =>
+        set((state) => ({ items: addItem(state.items, product, quantity) })),
       changeQuantity: (productId, delta) =>
-        set((state) => ({ items: changeQuantity(state.items, productId, delta) })),
+        set((state) => {
+          const current = state.items.find((item) => item.product.id === productId);
+          if (!current) return state;
+          return { items: setQuantity(state.items, productId, current.quantity + delta) };
+        }),
+      setQuantity: (productId, quantity) =>
+        set((state) => ({ items: setQuantity(state.items, productId, quantity) })),
       removeItem: (productId) =>
         set((state) => ({ items: state.items.filter((item) => item.product.id !== productId) })),
       clear: () => set({ items: [] }),

@@ -22,13 +22,13 @@ export default function App() {
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   const handleAddToCart = useCallback(
-    (product: Product) => {
-      addItem(product);
+    (product: Product, quantity: number) => {
+      addItem(product, quantity);
       notify({
         type: 'success',
         message: (t) =>
           t('cart.added', {
-            quantity: 1,
+            quantity,
             name: t(`products.${product.nameKey}` as TranslationKey),
           }),
         action: { label: (t) => t('cart.viewCart'), onClick: openCart },

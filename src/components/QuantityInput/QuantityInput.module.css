@@ -1,0 +1,36 @@
+.wrapper {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.button {
+  width: 30px;
+  border: none;
+  background-color: #f0f0f0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  color: #bbb;
+  cursor: not-allowed;
+}
+
+.input {
+  width: 44px;
+  border: none;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
