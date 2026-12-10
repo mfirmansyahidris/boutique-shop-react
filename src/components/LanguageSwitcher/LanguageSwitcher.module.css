@@ -1,0 +1,24 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.select {
+  padding: 8px 10px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background-color: #444;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,4 +1,5 @@
 import { useTranslation } from '../../i18n';
+import { LanguageSwitcher } from '../LanguageSwitcher/LanguageSwitcher';
 import styles from './Header.module.css';
 
 interface HeaderProps {
@@ -13,6 +14,7 @@ export function Header({ cartCount, onCartClick }: HeaderProps) {
     <header className={styles.header}>
       <h1 className={styles.title}>{t('shop.title')}</h1>
       <div className={styles.actions}>
+        <LanguageSwitcher />
         <button type="button" className={styles.cartButton} onClick={onCartClick}>
           🛒 {t('cart.button')}
           <span className={styles.cartCount} aria-live="polite">
