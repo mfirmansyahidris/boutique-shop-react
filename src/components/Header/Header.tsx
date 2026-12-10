@@ -17,9 +17,11 @@ export function Header({ cartCount, onCartClick }: HeaderProps) {
         <LanguageSwitcher />
         <button type="button" className={styles.cartButton} onClick={onCartClick}>
           🛒 {t('cart.button')}
-          <span className={styles.cartCount} aria-live="polite">
-            {cartCount}
-          </span>
+          {cartCount > 0 && (
+            <span className={styles.cartCount} aria-live="polite">
+              {cartCount}
+            </span>
+          )}
         </button>
       </div>
     </header>
