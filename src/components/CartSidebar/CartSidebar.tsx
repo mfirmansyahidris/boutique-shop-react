@@ -1,30 +1,21 @@
 import { useEffect } from 'react';
 import { useTranslation } from '../../i18n';
-import type { CartItem } from '../../types';
+import { selectTotalPrice, useCartStore } from '../../store/cartStore';
 import { formatPrice } from '../../utils/format';
 import { CartItemRow } from '../CartItemRow/CartItemRow';
 import styles from './CartSidebar.module.css';
 
 interface CartSidebarProps {
-  isOpen: boolean;
-  items: CartItem[];
-  totalPrice: number;
   isCheckingOut: boolean;
-  onClose: () => void;
-  onChangeQuantity: (productId: number, delta: number) => void;
   onCheckout: () => void;
 }
 
-export function CartSidebar({
-  isOpen,
-  items,
-  totalPrice,
-  isCheckingOut,
-  onClose,
-  onChangeQuantity,
-  onCheckout,
-}: CartSidebarProps) {
+export function CartSidebar({ isCheckingOut, onCheckout }: CartSidebarProps) {
   const { t } = useTranslation();
+  const items = useCartStore((state) => state.items);
+  const isOpen = useCartStore((state) => state.isOpen);
+  const totalPrice = useCartStore(selectTotalPrice);
+  const onClose = useCartStore((state) => state.close);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -65,11 +56,7 @@ export function CartSidebar({
         ) : (
           <ul className={styles.list}>
             {items.map((item) => (
-              <CartItemRow
-                key={item.product.id}
-                item={item}
-                onChangeQuantity={onChangeQuantity}
-              />
+              <CartItemRow key={item.product.id} item={item} />
             ))}
           </ul>
         )}

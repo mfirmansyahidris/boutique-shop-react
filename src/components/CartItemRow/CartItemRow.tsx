@@ -1,15 +1,16 @@
 import { useTranslation, type TranslationKey } from '../../i18n';
+import { useCartStore } from '../../store/cartStore';
 import type { CartItem } from '../../types';
 import { formatPrice } from '../../utils/format';
 import styles from './CartItemRow.module.css';
 
 interface CartItemRowProps {
   item: CartItem;
-  onChangeQuantity: (productId: number, delta: number) => void;
 }
 
-export function CartItemRow({ item, onChangeQuantity }: CartItemRowProps) {
+export function CartItemRow({ item }: CartItemRowProps) {
   const { t } = useTranslation();
+  const changeQuantity = useCartStore((state) => state.changeQuantity);
   const { product, quantity } = item;
 
   return (
@@ -25,7 +26,7 @@ export function CartItemRow({ item, onChangeQuantity }: CartItemRowProps) {
             type="button"
             className={styles.quantityButton}
             aria-label={t('cart.decrease')}
-            onClick={() => onChangeQuantity(product.id, -1)}
+            onClick={() => changeQuantity(product.id, -1)}
           >
             −
           </button>
@@ -34,7 +35,7 @@ export function CartItemRow({ item, onChangeQuantity }: CartItemRowProps) {
             type="button"
             className={styles.quantityButton}
             aria-label={t('cart.increase')}
-            onClick={() => onChangeQuantity(product.id, 1)}
+            onClick={() => changeQuantity(product.id, 1)}
           >
             +
           </button>
