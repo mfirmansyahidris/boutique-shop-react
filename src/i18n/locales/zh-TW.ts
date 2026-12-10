@@ -29,6 +29,7 @@ const zhTW = {
     usb: 'USB隨身碟',
     speaker: '桌面擴音器',
   },
+  language: { label: '語言' },
 };
 
 export default zhTW;

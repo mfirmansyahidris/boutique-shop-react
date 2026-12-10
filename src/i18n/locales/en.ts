@@ -1,0 +1,37 @@
+import type { Dictionary } from './zh-TW';
+
+const en: Dictionary = {
+  shop: { title: 'Boutique Store' },
+  cart: {
+    button: 'Cart',
+    title: 'Shopping Cart',
+    close: 'Close cart',
+    empty: 'Your cart is empty',
+    total: 'Total',
+    checkout: 'Checkout',
+    processing: 'Processing...',
+    checkoutSuccess: 'Checkout successful! Thank you for your purchase.',
+    checkoutError: 'Checkout failed. Please try again later.',
+    added: 'Added to cart: {name}',
+    decrease: 'Decrease quantity',
+    increase: 'Increase quantity',
+  },
+  products: {
+    loading: 'Loading...',
+    loadError: 'Failed to load products.',
+    retry: 'Retry',
+    addToCart: 'Add to Cart',
+    image: 'Image',
+    earphones: 'Wireless Bluetooth Earphones',
+    smartwatch: 'Smartwatch',
+    powerbank: 'Portable Power Bank',
+    mouse: 'Wireless Mouse',
+    keyboard: 'Mechanical Keyboard',
+    webcam: 'Webcam',
+    usb: 'USB Flash Drive',
+    speaker: 'Desktop Speaker',
+  },
+  language: { label: 'Language' },
+};
+
+export default en;
